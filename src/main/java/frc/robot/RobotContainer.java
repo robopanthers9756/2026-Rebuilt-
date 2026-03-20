@@ -111,17 +111,22 @@ operator.leftTrigger()
 
 operator.rightTrigger()
         .onTrue(new InstantCommand(() -> hopper_Subsystem.movedddUp()))
-        .onFalse(new InstantCommand(() -> hopper_Subsystem.stop()));
+        .onFalse(new InstantCommand(() -> hopper_Subsystem.stop()))
+        .onTrue(new InstantCommand(() -> agitator_Subsystem.moveUp()))
+        .onFalse(new InstantCommand(() -> agitator_Subsystem.stop()));
+
 
 operater.rightTrigger()
         .onTrue(new InstantCommand(() -> hopper_Subsystem.movedddUp()))
         .onFalse(new InstantCommand(() -> hopper_Subsystem.stop()));
 
 operator.x()
-        .onTrue(new InstantCommand(() -> hopper_Subsystem.movedUp()))
+        .onTrue(new InstantCommand(() -> hopper_Subsystem.moveUp()))
         .onFalse(new InstantCommand(() -> hopper_Subsystem.stop()))
         .onTrue(new InstantCommand(() -> shoot_Subsystem.moveUp()))
-        .onFalse(new InstantCommand(() -> shoot_Subsystem.stop())); 
+        .onFalse(new InstantCommand(() -> shoot_Subsystem.stop()))
+        .onTrue(new InstantCommand(() -> agitator_Subsystem.moveUp()))
+        .onFalse(new InstantCommand(() -> agitator_Subsystem.stop()));
 
  
 
